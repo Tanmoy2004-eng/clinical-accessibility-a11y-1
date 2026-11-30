@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Accessible offline clinical document assistant interface.">
+  <title>Clinical Document Assistant</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/accessibility.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Clinical Assistant home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Clinical Assistant</span>
+      </a>
+      <p class="offline-status"><span class="status-dot" aria-hidden="true"></span> Offline-ready interface</p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">CLINICAL DOCUMENT SUPPORT</p>
+      <h1 id="page-title">Understand written instructions</h1>
+      <p class="intro-copy">Enter text from a prescription or discharge note to prepare it for explanation. This interface does not diagnose or recommend treatment.</p>
+    </section>
+
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="input-title">Document text</h2>
+          <p id="input-help" class="muted">Do not include patient names, phone numbers, or other identifying information.</p>
+        </div>
+        <span class="privacy-tag">Privacy first</span>
+      </div>
+
+      <form id="document-form" novalidate>
+        <label for="clinical-text">Prescription or discharge instructions <span aria-hidden="true">*</span></label>
+        <textarea id="clinical-text" name="clinicalText" rows="7" required
+          aria-describedby="input-help text-error"
+          placeholder="Example: Tab X 500 mg BD for 5 days."></textarea>
+        <p id="text-error" class="field-error" role="alert" hidden>Please enter the instruction text before continuing.</p>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Prepare explanation</button>
+          <button class="button button-secondary" type="button" id="clear-button">Clear text</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel output-panel" aria-labelledby="output-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="output-title">Explanation preview</h2>
+          <p class="muted">Choose a language tab. Keyboard: Left/Right arrows, Home, End.</p>
+        </div>
+        <span id="review-status" class="review-pill" hidden>Needs human review</span>
+      </div>
+
+      <div class="tab-list" role="tablist" aria-label="Explanation language">
+        <button type="button" class="tab" id="tab-en" role="tab" aria-selected="true"
+          aria-controls="panel-en" tabindex="0">English</button>
+        <button type="button" class="tab" id="tab-bn" role="tab" aria-selected="false"
+          aria-controls="panel-bn" tabindex="-1" lang="bn">বাংলা</button>
+        <button type="button" class="tab" id="tab-hi" role="tab" aria-selected="false"
+          aria-controls="panel-hi" tabindex="-1" lang="hi">हिन्दी</button>
+      </div>
+
+      <div id="panel-en" class="tab-panel" role="tabpanel" aria-labelledby="tab-en" tabindex="0">
+        <p id="output-en" class="output-text">Your explanation will appear here after the application is connected to its processing service.</p>
+      </div>
+      <div id="panel-bn" class="tab-panel" role="tabpanel" aria-labelledby="tab-bn" tabindex="0" hidden>
+        <p id="output-bn" class="output-text" lang="bn">প্রক্রিয়াকরণ পরিষেবা সংযুক্ত হলে ব্যাখ্যাটি এখানে দেখা যাবে।</p>
+      </div>
+      <div id="panel-hi" class="tab-panel" role="tabpanel" aria-labelledby="tab-hi" tabindex="0" hidden>
+        <p id="output-hi" class="output-text" lang="hi">प्रसंस्करण सेवा जुड़ने के बाद स्पष्टीकरण यहाँ दिखाई देगा।</p>
+      </div>
+      <p id="app-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <aside class="safety-note" aria-labelledby="safety-title">
+      <span class="safety-icon" aria-hidden="true">!</span>
+      <div>
+        <h2 id="safety-title">Important medical disclaimer</h2>
+        <p>This tool only explains the written instructions. It does not give medical advice. Follow your doctor's guidance and ask your doctor or pharmacist if in doubt.</p>
+      </div>
+    </aside>
+
+    <section class="panel audit-panel" aria-labelledby="audit-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="audit-title">Accessibility checklist</h2>
+          <p class="muted">Built-in checks for common interface accessibility requirements.</p>
+        </div>
+        <span class="audit-count" id="audit-count">Ready to check</span>
+      </div>
+      <ul id="audit-results" class="audit-list">
+        <li>Run the local accessibility check to inspect document landmarks, labels, and tab semantics.</li>
+      </ul>
+      <button type="button" class="button button-secondary" id="run-audit">Run accessibility check</button>
+      <p class="audit-footnote">Automated checks cannot confirm every WCAG requirement. Test with keyboard, screen readers, zoom, and real users as well.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Clinical Assistant · Accessibility-focused interface</p>
+  </footer>
+</body>
+</html>
